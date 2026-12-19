@@ -1,6 +1,7 @@
 import { ArrowDown, Mail, Download } from 'lucide-react'
 export default function Hero({ files }) {
   const photo = files.photo || '/images/profil.jpeg'
+  const cv = files.cv || '/CV_ATS_Nur_Alya_Syahrani.docx'
   return (
     <section id="home" className="hero">
       <div className="wrap hero-grid">
@@ -11,9 +12,13 @@ export default function Hero({ files }) {
           <div className="btns">
             <a className="btn primary" href="#projects"><ArrowDown size={16} /> Explore My Work</a>
             <a className="btn ghost" href="#contact"><Mail size={16} /> Contact Me</a>
-            {files.cv
-              ? <a className="btn ghost" href={files.cv} download="CV-Nur-Alya-Syahrani.pdf"><Download size={16} /> Download CV</a>
-              : <button className="btn ghost" disabled title="Upload CV lewat Edit Portfolio"><Download size={16} /> CV belum diunggah</button>}
+            <a
+              className="btn ghost"
+              href={cv}
+              download={files.cv ? 'CV-Nur-Alya-Syahrani.pdf' : 'CV_ATS_Nur_Alya_Syahrani.docx'}
+            >
+              <Download size={16} /> Download CV
+            </a>
           </div>
         </div>
         <figure className="badge" aria-label="Kartu identitas">
