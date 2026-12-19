@@ -25,7 +25,7 @@ export default function Projects({ data, setData, files, saveFile, removeFile, e
     <Section id="projects" title="Featured projects">
       <div className="proj-head">
         <p className="muted">Status tiap project ditandai: selesai, masih dikembangkan, atau baru berupa konsep.</p>
-        <button className="btn primary sm" onClick={() => setForm('new')}><Plus size={14} /> Tambah project</button>
+        {editMode && <button className="btn primary sm" onClick={() => setForm('new')}><Plus size={14} /> Tambah project</button>}
       </div>
       {data.projects.length === 0 && <p className="empty">Belum ada project. Klik "Tambah project" untuk memulai.</p>}
       <div className="grid">
@@ -42,10 +42,10 @@ export default function Projects({ data, setData, files, saveFile, removeFile, e
                 <Link href={p.demo} icon={<ExternalLink size={14} />}>Live Demo</Link>
                 <Link href={p.github} icon={<Github size={14} />}>GitHub</Link>
               </div>
-              <div className="btns manage">
+              {editMode && <div className="btns manage">
                 <button className="btn ghost sm" onClick={() => setForm(p)}><Pencil size={14} /> Edit</button>
                 <button className="btn ghost sm danger" onClick={() => del(p)}><Trash2 size={14} /> Hapus</button>
-              </div>
+              </div>}
             </div>
           </article>
         ))}

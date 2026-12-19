@@ -13,6 +13,7 @@ import Values from './sections/Values'
 import Contact from './sections/Contact'
 
 export default function App() {
+  const canEdit = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
   const [data, setData] = useLocalStorage('alya-data', defaultData)
   const [theme, setTheme] = useLocalStorage('alya-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
   const [files, setFiles] = useState({})
@@ -38,12 +39,17 @@ export default function App() {
     await delFile(key)
     setFiles((s) => { const n = { ...s }; delete n[key]; return n })
   }
-  const ctx = { data, setData, files, saveFile, removeFile, editMode: panel }
+  const ctx = { data, setData, files, saveFile, removeFile, editMode: canEdit }
 
   if (!ready) return <div className="splash">Memuat portfolio…</div>
   return (
     <>
-      <Navbar theme={theme} toggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')} onEdit={() => setPanel(true)} />
+      <Navbar
+        theme={theme}
+        toggle={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+        canEdit={canEdit}
+        onEdit={() => canEdit && setPanel(true)}
+      />
       <main>
         <Hero {...ctx} />
         <About {...ctx} />
@@ -54,7 +60,7 @@ export default function App() {
         <Contact {...ctx} />
       </main>
       <footer className="footer">© {new Date().getFullYear()} Nur Alya Syahrani</footer>
-      {panel && <EditPanel {...ctx} onClose={() => setPanel(false)} />}
+      {canEdit && panel && <EditPanel {...ctx} onClose={() => setPanel(false)} />}
     </>
   )
 }
