@@ -1,5 +1,6 @@
-import { ArrowDown, Mail, Download, UserRound } from 'lucide-react'
+import { ArrowDown, Mail, Download } from 'lucide-react'
 export default function Hero({ files }) {
+  const photo = files.photo || '/images/profil.jpeg'
   return (
     <section id="home" className="hero">
       <div className="wrap hero-grid">
@@ -18,7 +19,7 @@ export default function Hero({ files }) {
         <figure className="badge" aria-label="Kartu identitas">
           <span className="slot" />
           <div className="badge-photo">
-            {files.photo ? <img src={files.photo} alt="Foto Nur Alya Syahrani" /> : <div className="ph"><UserRound size={64} /><small>Upload foto lewat Edit Portfolio</small></div>}
+            <img src={photo} alt="Foto Nur Alya Syahrani" />
           </div>
           <figcaption>
             <strong>Nur Alya Syahrani</strong>

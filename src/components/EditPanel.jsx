@@ -36,8 +36,8 @@ export default function EditPanel({ data, setData, files, saveFile, removeFile, 
 
         <fieldset>
           <legend>Foto profil</legend>
-          {files.photo && <img className="thumb-preview" src={files.photo} alt="Foto profil saat ini" />}
-          <label className="btn ghost"><Upload size={14} /> {files.photo ? 'Ganti foto' : 'Upload foto'}
+          <img className="thumb-preview" src={files.photo || '/images/profil.jpeg'} alt="Foto profil saat ini" />
+          <label className="btn ghost"><Upload size={14} /> Ganti foto
             <input hidden type="file" accept="image/*" onChange={(e) => e.target.files[0] && saveFile('photo', e.target.files[0])} /></label>
           {files.photo && <button className="btn ghost danger" onClick={() => removeFile('photo')}><Trash2 size={14} /> Hapus foto</button>}
         </fieldset>
